@@ -1,0 +1,23 @@
+[bits 64]
+
+section .text
+	global _start
+
+_start:
+	{ byte msg0 byte msg1 byte msg2 byte msg3 }
+	mov ~msg0, 'H'
+	mov ~msg1, 'i'
+	mov ~msg2, '!'
+	mov ~msg3, 0x0A
+
+	mov rax, 1  ; sys_write
+	mov rdi, 1  ; stdout
+	lea rsi, ~msg0
+	mov rdx, 4
+	syscall
+
+	{clean}
+
+	mov rax, 60  ; sys_exit
+	mov rdi, 0   ; status
+	syscall

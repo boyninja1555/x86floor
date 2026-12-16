@@ -1,0 +1,5 @@
+$ x86floor
+Variables! In Assembly.
+x86_64/x86_32 NASM with stack-based, C-like variables. It makes Assembly bearable!
+x86-16 to be supported soon. Does not come easily due to stack segmentation and inability to do inline arithmetic on the stack pointer.
+$

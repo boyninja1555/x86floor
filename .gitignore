@@ -1,0 +1,8 @@
+build/
+*.asm
+
+# Environment
+.vscode/
+.idea/
+*.iml
+.DS_Store
