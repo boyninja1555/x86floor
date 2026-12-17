@@ -1,7 +1,7 @@
 #include "parser.hpp"
 #include <flat_map>
 
-#ifdef _WIN32 || __APPLE__
+#ifdef defined(_WIN32) || defined(__APPLE__)
 	#include <ranges>
 #endif
 

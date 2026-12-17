@@ -49,8 +49,8 @@ jobs:
         run: |
           set -e
           mkdir -p staging/
-          [ -f x86floor     ] && cp x86floor     staging/
-          [ -f x86floor.exe ] && cp x86floor.exe staging/
+          [ -f build/x86floor             ] && cp x86floor     staging/
+          [ -f build/Release/x86floor.exe ] && cp x86floor.exe staging/
           ls -laR staging/
 
       - name: package (windows)
