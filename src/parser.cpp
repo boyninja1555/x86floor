@@ -1,6 +1,10 @@
 #include "parser.hpp"
 #include <flat_map>
 
+#ifdef _WIN32
+	#include <ranges>
+#endif
+
 Parser::Parser(std::vector<Token> &tokens) : tokens(tokens) {}
 Parser::~Parser() {}
 
