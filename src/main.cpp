@@ -7,7 +7,7 @@ int main(int argc, const char *argv[])
 {
 	if (argc < 3 || argc > 4)
 	{
-		std::cerr << argv[0] << " <input.86f> <output.asm> [-32/-64]" << std::endl;
+		std::cerr << argv[0] << " <input.86f> <output.asm> [-16|-32|-64]" << std::endl;
 		return EXIT_FAILURE;
 	}
 
@@ -18,13 +18,15 @@ int main(int argc, const char *argv[])
 	if (argc == 4)
 	{
 		std::string target_str = argv[3];
-		if (target_str == "-32")
+		if (target_str == "-16")
+			target = ParserTarget::x86_16;
+		else if (target_str == "-32")
 			target = ParserTarget::x86_32;
 		else if (target_str == "-64")
 			;
 		else
 		{
-			std::cerr << "Valid targets are: -32 -64 (not " << target_str << " dumbass)" << std::endl;
+			std::cerr << "Valid targets are: -16 -32 -64 (not " << target_str << " dumbass)" << std::endl;
 			return EXIT_FAILURE;
 		}
 	}

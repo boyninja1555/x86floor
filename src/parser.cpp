@@ -52,6 +52,12 @@ bool Parser::Parse(ParserTarget target)
 
 				switch (target)
 				{
+				case ParserTarget::x86_16:
+				{
+					output += "\nsub bp, " + std::to_string(varbytes) + "  ;(x86floor) " + varname + '\n';
+					break;
+				}
+
 				case ParserTarget::x86_32:
 				{
 					output += "\nsub esp, " + std::to_string(varbytes) + "  ;(x86floor) " + varname + '\n';
@@ -78,6 +84,12 @@ bool Parser::Parse(ParserTarget target)
 					for (const auto &[varname, variable] : variables | std::views::reverse)
 						switch (target)
 						{
+						case ParserTarget::x86_16:
+						{
+							output += "\nadd bp, " + std::to_string(variable.bytes) + "  ;(x86floor) clean: " + varname + '\n';
+							break;
+						}
+
 						case ParserTarget::x86_32:
 						{
 							output += "\nadd esp, " + std::to_string(variable.bytes) + "  ;(x86floor) clean: " + varname + '\n';
@@ -151,6 +163,12 @@ bool Parser::Parse(ParserTarget target)
 
 			switch (target)
 			{
+			case ParserTarget::x86_16:
+			{
+				output += " [bp - " + std::to_string(variable.offset) + ']';
+				break;
+			}
+
 			case ParserTarget::x86_32:
 			{
 				output += " [esp - " + std::to_string(variable.offset) + ']';

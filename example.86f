@@ -1,23 +1,19 @@
-[bits 64]
+[bits 16]
+[org 0x7C00]
 
-section .text
-	global _start
+stack:
+	cli
+	mov bp, 0x7C00
+	sti
 
-_start:
-	{ byte msg0 byte msg1 byte msg2 byte msg3 }
-	mov ~msg0, 'H'
-	mov ~msg1, 'i'
-	mov ~msg2, '!'
-	mov ~msg3, 0x0A
+main:
+	{byte char}mov ~char, 'F'
 
-	mov rax, 1  ; sys_write
-	mov rdi, 1  ; stdout
-	lea rsi, ~msg0
-	mov rdx, 4
-	syscall
+	mov ah, 0x0E  ; teletype
+	mov al, ~char
+	int 0x10      ; BIOS video
 
-	{clean}
+jmp $
 
-	mov rax, 60  ; sys_exit
-	mov rdi, 0   ; status
-	syscall
+times 510 - ($ - $$) db 0
+dw 0xAA55

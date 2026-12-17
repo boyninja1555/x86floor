@@ -10,6 +10,7 @@ struct variable_t
 
 enum class ParserTarget
 {
+	x86_16,
 	x86_32,
 	x86_64,
 };

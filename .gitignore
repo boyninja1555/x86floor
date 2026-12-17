@@ -2,6 +2,7 @@ build/
 *.asm
 *.o
 *.elf
+*.img
 
 # Environment
 .vscode/
