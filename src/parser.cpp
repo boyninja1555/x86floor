@@ -1,9 +1,6 @@
 #include "parser.hpp"
+#include <ranges>
 #include <flat_map>
-
-#ifdef defined(_WIN32) || defined(__APPLE__)
-	#include <ranges>
-#endif
 
 Parser::Parser(std::vector<Token> &tokens) : tokens(tokens) {}
 Parser::~Parser() {}
