@@ -1,5 +1,7 @@
 build/
 *.asm
+*.o
+*.elf
 
 # Environment
 .vscode/
