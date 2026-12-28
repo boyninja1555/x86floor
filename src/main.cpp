@@ -18,12 +18,9 @@ int main(int argc, const char *argv[])
 	if (argc == 4)
 	{
 		std::string target_str = argv[3];
-		if (target_str == "-16")
-			target = ParserTarget::x86_16;
-		else if (target_str == "-32")
-			target = ParserTarget::x86_32;
-		else if (target_str == "-64")
-			;
+		if (target_str == "-16") target = ParserTarget::x86_16;
+		else if (target_str == "-32") target = ParserTarget::x86_32;
+		else if (target_str == "-64");
 		else
 		{
 			std::cerr << "Valid targets are: -16 -32 -64 (not " << target_str << " dumbass)" << std::endl;
@@ -34,9 +31,9 @@ int main(int argc, const char *argv[])
 	std::string source;
 	{
 		std::ifstream file(input, std::ios::binary);
-		if (!file)
-		{
-			perror("ifstream");
+		if (!file) {
+			std::cerr << "Failed to open input file" << std::endl;
+			std::perror("\tifstream");
 			return EXIT_FAILURE;
 		}
 
@@ -63,7 +60,8 @@ int main(int argc, const char *argv[])
 		std::ofstream file(output, std::ios::binary);
 		if (!file)
 		{
-			perror("ofstream");
+			std::cerr << "Failed to open output file" << std::endl;
+			perror("\tofstream");
 			return EXIT_FAILURE;
 		}
 

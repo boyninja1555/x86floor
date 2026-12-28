@@ -14,15 +14,8 @@ bool Lexer::Tokenize()
 	for (std::size_t i = 0; i < source.length(); i++, col++)
 	{
 		char c = source.at(i);
-
-		if (c == '\r')
-			continue;
-
-		if (c == '\n')
-		{
-			col = 1;
-			row++;
-		}
+		if (c == '\r') continue;
+		if (c == '\n') { col = 1; row++; }
 
 		if (in_floor)
 		{
@@ -62,8 +55,7 @@ bool Lexer::Tokenize()
 
 			if (c == '}')
 			{
-				if (!FlushTemp())
-					return false;
+				if (!FlushTemp()) return false;
 				tokens.push_back(Token{Token::Type::FloorExit, std::monostate(), row, col});
 				in_floor = false;
 				continue;
@@ -71,31 +63,27 @@ bool Lexer::Tokenize()
 
 			if (c == '\n' || c == ' ' || c == '\t')
 			{
-				if (!FlushTemp())
-					return false;
+				if (!FlushTemp()) return false;
 				continue;
 			}
 
 			if (c == '=')
 			{
-				if (!FlushTemp())
-					return false;
+				if (!FlushTemp()) return false;
 				tokens.push_back(Token{Token::Type::Equals, std::monostate(), row, col});
 				continue;
 			}
 
 			if (c == '"')
 			{
-				if (!FlushTemp())
-					return false;
+				if (!FlushTemp()) return false;
 				in_string = true;
 				continue;
 			}
 
 			if (c == '\'')
 			{
-				if (!FlushTemp())
-					return false;
+				if (!FlushTemp()) return false;
 				in_char = true;
 				continue;
 			}
@@ -105,13 +93,11 @@ bool Lexer::Tokenize()
 		}
 
 		if (c == '\n' || c == ' ' || c == '\t' || c == ',')
-			if (!FlushTemp())
-				return false;
+			if (!FlushTemp()) return false;
 
 		if (c == '{')
 		{
-			if (!FlushTemp())
-				return false;
+			if (!FlushTemp()) return false;
 			tokens.push_back(Token{Token::Type::FloorEnter, std::monostate(), row, col});
 			in_floor = true;
 			continue;
@@ -119,8 +105,7 @@ bool Lexer::Tokenize()
 
 		if (c == '~')
 		{
-			if (!FlushTemp())
-				return false;
+			if (!FlushTemp()) return false;
 			in_reference = true;
 			continue;
 		}
@@ -158,8 +143,7 @@ bool Lexer::FlushTemp()
 				tokens.push_back(Token{Token::Type::Reference, std::string(temp), row, col});
 				in_reference = false;
 			}
-			else
-				tokens.push_back(Token{Token::Type::Assembly, std::string(temp), row, col});
+			else tokens.push_back(Token{Token::Type::Assembly, std::string(temp), row, col});
 		}
 
 		temp.clear();

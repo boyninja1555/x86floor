@@ -46,8 +46,7 @@ bool Parser::Parse(ParserTarget target)
 					return false;
 				}
 
-				for (auto [varname, variable] : variables)
-					variable.offset += varbytes;
+				for (auto [varname, variable] : variables) variable.offset += varbytes;
 				variables.try_emplace(varname, variable_t{0, varbytes});
 
 				switch (target)
@@ -116,14 +115,10 @@ bool Parser::Parse(ParserTarget target)
 						varbytes = 8;
 						break;
 					}
-				else if (statement_type == "byte")
-					varbytes = 1;
-				else if (statement_type == "word")
-					varbytes = 2;
-				else if (statement_type == "dword")
-					varbytes = 4;
-				else if (statement_type == "qword")
-					varbytes = 8;
+				else if (statement_type == "byte") varbytes = 1;
+				else if (statement_type == "word") varbytes = 2;
+				else if (statement_type == "dword") varbytes = 4;
+				else if (statement_type == "qword") varbytes = 8;
 				else
 				{
 					error = "unsupported data type '" + statement_type + '\'';
