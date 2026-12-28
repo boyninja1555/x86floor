@@ -13,6 +13,8 @@ main:
 	mov al, ~char
 	int 0x10      ; BIOS video
 
+	{clean}
+
 jmp $
 
 times 510 - ($ - $$) db 0
