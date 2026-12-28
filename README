@@ -2,4 +2,5 @@ $ x86floor
 Variables! In Assembly.
 x86-16/x86_64/x86_32 NASM with stack-based, C-like variables. It makes Assembly bearable!
 (x86-16 uses BP instead of SP because of stack segmentation and inline arithmetic quirks)
+	x86floor uses a NASM-focused preprocessor program to transform variable declarations into stack operations. While only Intel syntax is supported as of now... why are you using AT&T syntax?
 $
